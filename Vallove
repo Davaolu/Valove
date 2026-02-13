@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tofunmi 💖 My Valentine</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: linear-gradient(180deg, #5a0012, #8b0000);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    margin: 16px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 24px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+h1 { font-size: 1.5rem; }
+p { line-height: 1.6; }
+
+button, .link-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    margin-top: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    background: #c9184a;
+    color: white;
+}
+
+.whatsapp { background: #25D366; }
+.call { background: #ff4d6d; }
+
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 14px;
+    top: -20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="content">
+    <h1>💖 Tofunmi 💖</h1>
+    <p>You are my favorite human 🥰</p>
+    <h1>Will you be my Valentine?</h1>
+
+    <button onclick="sayYes()">Yes 💕</button>
+    <button onclick="sayNo()">No 😢</button>
+</div>
+
+<script>
+let page = 0;
+
+const lovePages = [
+`<h1>💞 My Dearest Tofunmi 💞</h1>
+<p>From the moment you entered my life, everything became brighter. Your smile lights up my darkest days, and your laughter is my favorite melody ❤️</p>`,
+
+`<h1>🌹 Beautiful Tofunmi 🌹</h1>
+<p>Every heartbeat whispers your name. Every thought of you fills me with joy, peace, and warmth. Being with you feels like home 😍</p>`,
+
+`<h1>✨ My Heart ✨</h1>
+<p>With you, love is effortless, deep, and pure. I never knew happiness until I felt it with you. You complete every part of me 💕</p>`,
+
+`<h1>💖 Forever Us 💖</h1>
+<p>I dream of a lifetime with you, Tofunmi — every sunrise, every sunset, every laugh, every tear. Today, tomorrow, forever, I choose you 💍</p>`,
+
+`<h1>🥰 My Beloved 🥰</h1>
+<p>Your presence in my life makes every ordinary moment extraordinary. I cherish every second, every word, every glance we share ❤️</p>`,
+
+`<h1>🥹 One Last Sweet Thing…</h1>
+<p>My heart is full because of you. Please call or message me and let me hear you say “I love you too” 💖</p>
+
+<a class="link-btn whatsapp" href="https://wa.me/2349036831858" target="_blank">
+Message Me on WhatsApp 💬
+</a>
+
+<a class="link-btn call" href="tel:+2349036831858">
+Call Me Now 📞
+</a>`
+];
+
+function sayNo() {
+    document.getElementById("content").innerHTML = `
+        <h1>🥺 Are you sure?</h1>
+        <p>My heart already belongs to you ❤️</p>
+        <button onclick="sayYes()">Okay… Yes 😍</button>
+    `;
+}
+
+function sayYes() {
+    celebrate();
+    startHearts();
+    nextPage();
+}
+
+function nextPage() {
+    if (page < lovePages.length) {
+        document.getElementById("content").innerHTML =
+            lovePages[page] + 
+            (page < lovePages.length - 1 ? `<button onclick="nextPage()">Next 💕</button>` : "");
+        page++;
+    }
+}
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (18 + Math.random() * 22) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 350);
+}
+
+function celebrate() {
+    for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = randomColor();
+        confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+        confetti.style.width = (6 + Math.random() * 6) + "px";
+        confetti.style.height = (10 + Math.random() * 10) + "px";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+    }
+}
+
+function randomColor() {
+    const colors = ["#ff4d6d", "#ff758f", "#ffffff", "#ffd166"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+</script>
+
+</body>
+</html>
